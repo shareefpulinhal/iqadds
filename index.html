@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQADDS — Adding IQ on the matter | Creative Design &amp; Tech Studio (iqadds.com)</title>
+    <meta name="description" content="IQADDS (iqadds.com) — Adding IQ on the matter. Bespoke Website Development, Android & iOS App Building, and Brand Graphic Design Studio. Direct WhatsApp & Telegram: +91 80864 25494.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: '#11161D',
+                        obsidian: '#0D131A',
+                        slateDeep: '#3D4A56',
+                        slateMuted: '#5B6A78',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Cool Silver-Slate Vertical Gradient Canvas with Subtle Architectural Grid */
+        html, body {
+            background:
+                radial-gradient(circle at 18% 10%, rgba(255, 255, 255, 0.78) 0%, transparent 44%),
+                radial-gradient(circle at 84% 28%, rgba(167, 184, 198, 0.45) 0%, transparent 48%),
+                radial-gradient(circle at 25% 72%, rgba(255, 255, 255, 0.45) 0%, transparent 46%),
+                linear-gradient(180deg, #E8EEF2 0%, #D4DEE5 26%, #B4C1CC 56%, #94A4B1 82%, #BCC7D0 100%);
+            color: #11161D;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle Architectural Blueprint Grid Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+            background-size: 64px 64px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header, section, footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Signature Frosted Glassmorphism Card Surface */
+        .glass-panel {
+            position: relative;
+            overflow: hidden;
+            opacity: 1 !important;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 20px 44px -15px rgba(17, 22, 29, 0.14),
+                inset 0 1px 1px rgba(255, 255, 255, 0.92);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glass-panel:hover::before {
+            left: 160%;
+        }
+
+        .glass-panel:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.44) 100%);
+            box-shadow:
+                0 26px 52px -16px rgba(17, 22, 29, 0.20),
+                inset 0 1px 2px rgba(255, 255, 255, 1);
+        }
+
+        .glass-card-mid {
+            position: relative;
+            overflow: hidden;
+            opacity: 1 !important;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.26) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.78);
+            box-shadow:
+                0 20px 42px -12px rgba(15, 23, 32, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 0.82);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .glass-card-mid:hover {
+            transform: translateY(-5px);
+            box-shadow:
+                0 28px 54px -12px rgba(15, 23, 32, 0.24),
+                inset 0 1px 2px rgba(255, 255, 255, 0.95);
+        }
+
+        .btn-obsidian-pill {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1A232E 0%, #0D131A 100%);
+            color: #FFFFFF;
+            border-radius: 9999px;
+            box-shadow: 0 10px 24px -6px rgba(13, 19, 26, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+        }
+
+        .btn-obsidian-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -6px rgba(13, 19, 26, 0.52);
+        }
+
+        .btn-glass-pill {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
+            color: #11161D;
+            border-radius: 9999px;
+            box-shadow: 0 6px 16px -4px rgba(17, 22, 29, 0.08);
+            transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .btn-glass-pill:hover {
+            background: rgba(255, 255, 255, 0.88);
+            transform: translateY(-2px);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1.5px solid rgba(255, 255, 255, 0.88);
+            color: #11161D;
+            border-radius: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.90);
+            border-color: #0D131A;
+            box-shadow: 0 0 0 3px rgba(13, 19, 26, 0.10);
+        }
+
+        @keyframes orbFloatA {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(24px, -18px, 0) scale(1.05); }
+        }
+
+        @keyframes orbFloatB {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-22px, 20px, 0) scale(0.96); }
+        }
+
+        @keyframes archLevitate {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        @keyframes subtleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @keyframes logoGlowPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(74, 173, 47, 0.25); }
+            50% { box-shadow: 0 0 18px 3px rgba(74, 173, 47, 0.45); }
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideSwap {
+            0% { transform: scale(0.95) translateY(6px); }
+            100% { transform: scale(1) translateY(0); }
+        }
+
+        .ambient-orb {
+            border-radius: 9999px;
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .orb-drift-a { animation: orbFloatA 16s ease-in-out infinite; }
+        .orb-drift-b { animation: orbFloatB 20s ease-in-out infinite; }
+        .arch-float { animation: archLevitate 5.5s ease-in-out infinite; }
+        .card-float-1 { animation: subtleFloat 4.8s ease-in-out infinite; }
+        .card-float-2 { animation: subtleFloat 5.4s ease-in-out 0.8s infinite; }
+        .logo-glow { animation: logoGlowPulse 3.5s ease-in-out infinite; }
+        .geo-ring-spin { animation: slowSpin 48s linear infinite; }
+        .slide-animate { animation: slideSwap 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        .reveal-up {
+            transform: translateY(18px);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-up.is-visible {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-obsidian selection:text-white">
+
+    <!-- Ambient Orbs -->
+    <div class="ambient-orb orb-drift-a fixed top-8 left-1/4 w-80 h-80 bg-white/65"></div>
+    <div class="ambient-orb orb-drift-b fixed top-1/2 right-4 w-96 h-96 bg-[#7A8F9E]/40"></div>
+    <div class="ambient-orb orb-drift-a fixed bottom-10 left-8 w-72 h-72 bg-white/45"></div>
+
+    <div class="pointer-events-none fixed -top-28 -right-28 w-[420px] h-[420px] rounded-full border border-white/45 geo-ring-spin z-0">
+        <div class="absolute inset-8 rounded-full border border-dashed border-white/35"></div>
+    </div>
+
+    <!-- ================= 1. TOP FROSTED GLASS NAVBAR ================= -->
+    <header class="sticky top-0 z-50 px-3 sm:px-6 lg:px-10 pt-3">
+        <nav class="max-w-7xl mx-auto glass-panel rounded-full px-4 sm:px-7 py-2.5 flex items-center justify-between">
+            <!-- Brand Logo Lockup -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="iq-logo-mount w-10 h-10 rounded-full bg-white border border-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform p-1.5 logo-glow"></div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-wider text-charcoal">IQADDS</span>
+                    <span class="text-[10px] font-medium text-slateDeep tracking-tight">Adding IQ on the matter</span>
+                </div>
+            </a>
+
+            <!-- Center Desktop Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slateDeep">
+                <a href="#services" class="hover:text-charcoal transition-colors">Services</a>
+                <a href="#portfolio" class="hover:text-charcoal transition-colors">Work</a>
+                <a href="#process" class="hover:text-charcoal transition-colors">Process</a>
+                <a href="#contact" class="hover:text-charcoal transition-colors">Contact</a>
+            </div>
+
+            <!-- Right Black Pill CTA Button -->
+            <div class="flex items-center gap-2">
+                <a href="#contact" class="btn-obsidian-pill px-4 sm:px-5 py-2 text-xs font-semibold inline-flex items-center gap-1.5">
+                    <span>Get Quote</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden w-9 h-9 rounded-full bg-white/75 border border-white flex items-center justify-center text-charcoal">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu-drawer" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-panel rounded-3xl p-4">
+            <div class="flex flex-col gap-2.5 text-sm font-semibold text-charcoal">
+                <a href="#services" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/60">Services</a>
+                <a href="#portfolio" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/60">Work</a>
+                <a href="#process" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/60">Process</a>
+                <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/60">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section id="home" class="pt-6 pb-8 lg:pt-10 lg:pb-12 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+
+                <!-- Left Column -->
+                <div class="lg:col-span-4 space-y-4 reveal-up">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 border border-white text-xs font-semibold text-slateDeep shadow-sm">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                        </span>
+                        <span>iqadds.com • Adding IQ on the matter</span>
+                    </div>
+
+                    <!-- Prominent Brand Lockup Card -->
+                    <div class="glass-panel rounded-2xl p-3.5 inline-flex items-center gap-3.5">
+                        <div class="iq-logo-mount w-16 h-16 rounded-2xl bg-white border border-white flex items-center justify-center p-2 shadow-sm shrink-0 logo-glow"></div>
+                        <div>
+                            <div class="font-display font-extrabold text-xl sm:text-2xl tracking-widest text-charcoal leading-none">IQADDS</div>
+                            <p class="text-xs sm:text-sm font-medium text-slateDeep mt-1">Adding IQ on the matter</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-tight text-charcoal">
+                            Website, App &amp;<br>
+                            Graphic Design
+                        </h1>
+                        <p class="font-display font-semibold text-sm sm:text-base text-slateDeep tracking-tight pt-0.5">
+                            Strategic Creativity &amp; Digital Engineering
+                        </p>
+                    </div>
+
+                    <p class="text-sm text-slateDeep leading-relaxed">
+                        We craft high-converting websites, Android &amp; iOS mobile applications, and timeless visual identities tailored to elevate your brand.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#contact" class="btn-obsidian-pill px-6 py-3 text-sm font-semibold inline-flex items-center gap-2 group">
+                            <span>Start Project</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"></i>
+                        </a>
+                        <a href="#portfolio" class="btn-glass-pill px-5 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                            <span>Explore Work</span>
+                            <i data-lucide="layers" class="w-4 h-4 text-charcoal"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Center Column -->
+                <div class="lg:col-span-4 flex flex-col items-center relative reveal-up">
+                    <div class="flex items-center gap-1.5 glass-panel rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-charcoal mb-2.5 sm:mb-0 sm:absolute sm:-top-3 sm:left-2 z-20 shadow-md">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                        <span>Adding IQ on the matter</span>
+                    </div>
+
+                    <div id="hero-arch-wrapper" class="w-full max-w-[360px] glass-panel tilt-card arch-float rounded-[2rem] p-4 sm:p-5 relative">
+                        <div id="hero-showcase-stage" class="w-full h-[355px] sm:h-[370px] rounded-[1.5rem] bg-gradient-to-b from-[#CAD5DE] via-[#B2C0CC] to-[#95A6B4] border border-white/85 shadow-inner overflow-hidden relative flex flex-col items-center justify-between p-4 sm:p-5">
+                            <div class="w-full flex items-center justify-between text-[11px] font-semibold text-charcoal/90">
+                                <span id="hero-slide-tag" class="px-2.5 py-1 rounded-full bg-white/75 backdrop-blur-sm">01 / WEB STUDIO</span>
+                                <div class="flex items-center gap-1.5 bg-white/55 px-2.5 py-1.5 rounded-full">
+                                    <span class="hero-dot w-4 h-1.5 rounded-full bg-obsidian transition-all duration-300"></span>
+                                    <span class="hero-dot w-1.5 h-1.5 rounded-full bg-charcoal/35 transition-all duration-300"></span>
+                                    <span class="hero-dot w-1.5 h-1.5 rounded-full bg-charcoal/35 transition-all duration-300"></span>
+                                </div>
+                            </div>
+
+                            <div id="hero-slide-visual" class="my-auto flex items-center justify-center w-full">
+                                <svg viewBox="0 0 220 160" class="w-48 h-36 drop-shadow-md">
+                                    <rect x="20" y="24" width="180" height="114" rx="16" fill="rgba(255,255,255,0.85)" stroke="#FFFFFF" stroke-width="2"/>
+                                    <circle cx="38" cy="40" r="4" fill="#0D131A"/>
+                                    <circle cx="51" cy="40" r="4" fill="#64748B"/>
+                                    <circle cx="64" cy="40" r="4" fill="#94A3B8"/>
+                                    <rect x="34" y="56" width="84" height="64" rx="10" fill="#D4DEE5"/>
+                                    <rect x="128" y="56" width="58" height="28" rx="8" fill="#0D131A"/>
+                                    <rect x="128" y="92" width="58" height="28" rx="8" fill="rgba(255,255,255,0.95)"/>
+                                </svg>
+                            </div>
+
+                            <div class="w-full glass-panel rounded-2xl px-4 py-3 text-center">
+                                <p id="hero-slide-title" class="font-display font-bold text-sm text-charcoal">Website Development</p>
+                                <p id="hero-slide-sub" class="text-[11px] text-slateDeep mt-0.5">Adding IQ on the matter • Responsive &amp; fast</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-3 mt-3.5">
+                        <button id="hero-prev-btn" aria-label="Previous Showcase" class="w-10 h-10 rounded-full btn-glass-pill flex items-center justify-center text-charcoal">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button id="hero-next-btn" aria-label="Next Showcase" class="w-10 h-10 rounded-full btn-glass-pill flex items-center justify-center text-charcoal">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="lg:col-span-4 space-y-3.5 reveal-up">
+                    <div class="glass-panel tilt-card card-float-1 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-white flex items-center justify-center shrink-0 text-charcoal">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h2 class="font-display font-bold text-sm text-charcoal truncate">WhatsApp &amp; Call</h2>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-[10px] font-bold text-emerald-950 animate-pulse">ONLINE</span>
+                                </div>
+                                <p class="text-xs font-semibold text-slateDeep mt-0.5">+91 80864 25494</p>
+                                <p class="text-[11px] text-slateMuted mt-0.5 leading-snug">
+                                    Instant project consultation &amp; direct studio line.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <a href="https://wa.me/918086425494" target="_blank" rel="noopener noreferrer" class="btn-obsidian-pill py-2 px-3 text-[11px] font-semibold inline-flex items-center justify-center gap-1.5">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="tel:+918086425494" class="btn-glass-pill py-2 px-3 text-[11px] font-semibold inline-flex items-center justify-center gap-1.5">
+                                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                <span>Call Now</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="https://t.me/+918086425494" target="_blank" rel="noopener noreferrer" class="glass-panel tilt-card card-float-2 rounded-2xl p-4 flex items-center gap-3.5 group block">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/20 to-slate-600/20 border border-white flex items-center justify-center shrink-0 text-charcoal group-hover:scale-105 transition-transform">
+                            <i data-lucide="send" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <h2 class="font-display font-bold text-sm text-charcoal truncate">Telegram Direct</h2>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slateDeep group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </div>
+                            <p class="text-xs font-semibold text-slateDeep mt-0.5">+91 80864 25494</p>
+                            <p class="text-[11px] text-slateMuted mt-0.5 leading-snug">
+                                Share wireframes, app ideas &amp; design files anytime.
+                            </p>
+                        </div>
+                    </a>
+
+                    <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-obsidian text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-xs text-charcoal">Full-Cycle Digital Craft</p>
+                                <p class="text-[11px] text-slateDeep">UI/UX, Code &amp; Brand Launch</p>
+                            </div>
+                        </div>
+                        <a href="#services" class="btn-glass-pill px-4 py-2 text-[11px] font-semibold shrink-0">
+                            Services
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 4-Card Metrics Strip -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 reveal-up">
+                <div class="glass-panel rounded-2xl px-4 py-3.5 flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                    <div class="w-10 h-10 rounded-xl bg-white/75 border border-white flex items-center justify-center text-charcoal shrink-0">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-sm sm:text-base text-charcoal leading-tight">120+ Projects Delivered</p>
+                        <p class="text-[11px] font-medium text-slateDeep">Trusted by Global Clients</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl px-4 py-3.5 flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                    <div class="w-10 h-10 rounded-xl bg-white/75 border border-white flex items-center justify-center text-charcoal shrink-0">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-sm sm:text-base text-charcoal leading-tight">3 Core Disciplines</p>
+                        <p class="text-[11px] font-medium text-slateDeep">Web • App • Graphic Design</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl px-4 py-3.5 flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                    <div class="w-10 h-10 rounded-xl bg-white/75 border border-white flex items-center justify-center text-charcoal shrink-0">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-sm sm:text-base text-charcoal leading-tight">48h Rapid Prototype</p>
+                        <p class="text-[11px] font-medium text-slateDeep">Fast Concept Previews</p>
+                    </div>
+                </div>
+
+                <a href="tel:+918086425494" class="glass-panel rounded-2xl px-4 py-3.5 flex items-center gap-3 hover:-translate-y-1 transition-transform">
+                    <div class="w-10 h-10 rounded-xl bg-white/75 border border-white flex items-center justify-center text-charcoal shrink-0">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-sm sm:text-base text-charcoal leading-tight">Direct Desk</p>
+                        <p class="text-[11px] font-medium text-slateDeep">+91 80864 25494</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. SERVICES SECTION ================= -->
+    <section id="services" class="py-10 lg:py-14 px-4 sm:px-6 lg:px-10 reveal-up">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-slateDeep">Core Expertise</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal mt-1">
+                        Digital Solutions Built for Growth
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slateDeep max-w-md">
+                    Tailored engineering and visual design packages crafted for startups, brands, and growing businesses.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+                <!-- Service Card 1 -->
+                <article class="glass-card-mid tilt-card rounded-[1.75rem] p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-24 rounded-2xl bg-gradient-to-br from-[#283642] via-[#1B252E] to-[#0D131A] p-3.5 mb-4 flex items-center justify-between text-white">
+                            <div class="space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold tracking-wide">5–10 DAYS DELIVERY</span>
+                                <h3 class="font-display font-bold text-base sm:text-lg leading-tight">Website Development</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="globe" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mb-5">
+                            <p class="text-xs sm:text-[13px] text-slateDeep leading-relaxed">
+                                Responsive business websites, high-converting landing pages, and custom e-commerce stores built with clean, fast code and SEO-ready architecture.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Corporate &amp; Portfolio</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">E-Commerce Store</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Custom CMS</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Speed &amp; SEO</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/55">
+                        <button onclick="selectServiceForBrief('Website Development')" class="btn-obsidian-pill w-full py-2.5 px-4 text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5">
+                            <span>Select Service</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Service Card 2 -->
+                <article class="glass-card-mid tilt-card rounded-[1.75rem] p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-24 rounded-2xl bg-gradient-to-br from-[#3A4B5B] via-[#27333F] to-[#131A22] p-3.5 mb-4 flex items-center justify-between text-white">
+                            <div class="space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold tracking-wide">ANDROID &amp; iOS</span>
+                                <h3 class="font-display font-bold text-base sm:text-lg leading-tight">App Building</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="smartphone" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mb-5">
+                            <p class="text-xs sm:text-[13px] text-slateDeep leading-relaxed">
+                                Intuitive native and cross-platform mobile apps for Android and iOS with smooth UI/UX flows, API integrations, and Play Store &amp; App Store launch support.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Flutter / React Native</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">UI/UX Prototype</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">API &amp; Payments</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Store Launch</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/55">
+                        <button onclick="selectServiceForBrief('App Building')" class="btn-obsidian-pill w-full py-2.5 px-4 text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5">
+                            <span>Select Service</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Service Card 3 -->
+                <article class="glass-card-mid tilt-card rounded-[1.75rem] p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-full h-24 rounded-2xl bg-gradient-to-br from-[#4D6072] via-[#344250] to-[#1B242D] p-3.5 mb-4 flex items-center justify-between text-white">
+                            <div class="space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold tracking-wide">48H CONCEPT KIT</span>
+                                <h3 class="font-display font-bold text-base sm:text-lg leading-tight">Graphic Design</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="pen-tool" class="w-6 h-6 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mb-5">
+                            <p class="text-xs sm:text-[13px] text-slateDeep leading-relaxed">
+                                Memorable logos, complete brand guidelines, social media campaign creatives, product packaging, and sleek digital artwork tailored for your audience.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Logo &amp; Identity</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Social Media Ads</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Packaging Mockups</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/70 border border-white text-[10px] font-semibold text-charcoal">Pitch Decks</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/55">
+                        <button onclick="selectServiceForBrief('Graphic Design')" class="btn-obsidian-pill w-full py-2.5 px-4 text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5">
+                            <span>Select Service</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="mt-8 flex justify-center">
+                <a href="#portfolio" class="btn-obsidian-pill px-8 py-3 text-sm font-semibold inline-flex items-center gap-2">
+                    <span>Explore Portfolio</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 5. PORTFOLIO SECTION ================= -->
+    <section id="portfolio" class="py-10 lg:py-14 px-4 sm:px-6 lg:px-10 reveal-up">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-charcoal/80">Selected Works</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal mt-1">
+                        Recent Studio Releases
+                    </h2>
+                </div>
+
+                <div id="portfolio-filters" class="flex flex-wrap gap-2">
+                    <button data-cat="All" class="pf-filter-btn btn-obsidian-pill px-4 py-2 text-xs font-semibold">All</button>
+                    <button data-cat="Web" class="pf-filter-btn btn-glass-pill px-4 py-2 text-xs font-semibold">Web</button>
+                    <button data-cat="App" class="pf-filter-btn btn-glass-pill px-4 py-2 text-xs font-semibold">App</button>
+                    <button data-cat="Graphic Design" class="pf-filter-btn btn-glass-pill px-4 py-2 text-xs font-semibold">Graphic Design</button>
+                </div>
+            </div>
+
+            <div id="portfolio-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+                <article data-category="Web" onclick="openCaseModalByIndex(0)" class="portfolio-item glass-panel tilt-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="w-full rounded-2xl bg-gradient-to-b from-[#CBD6DF] to-[#A1B0BD] border border-white/80 p-3 mb-4 relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-1.5 px-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-[10px] font-bold text-charcoal">Web</span>
+                                <span class="w-7 h-7 rounded-full bg-white/75 flex items-center justify-center text-charcoal group-hover:bg-obsidian group-hover:text-white transition-colors">
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                            <svg viewBox="0 0 260 110" class="w-full h-24 transition-transform duration-300 group-hover:scale-[1.03]">
+                                <rect x="14" y="8" width="232" height="94" rx="12" fill="rgba(255,255,255,0.9)" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <circle cx="28" cy="20" r="3" fill="#0D131A"/><circle cx="38" cy="20" r="3" fill="#64748B"/><circle cx="48" cy="20" r="3" fill="#94A3B8"/>
+                                <rect x="26" y="32" width="95" height="58" rx="8" fill="#CBD5E1"/>
+                                <rect x="130" y="34" width="98" height="10" rx="5" fill="#0D131A"/>
+                                <rect x="130" y="50" width="82" height="7" rx="3.5" fill="#64748B"/>
+                                <rect x="130" y="62" width="68" height="7" rx="3.5" fill="#94A3B8"/>
+                                <rect x="130" y="76" width="56" height="14" rx="7" fill="#0D131A"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-charcoal mb-1.5">Veloce Commerce Web</h3>
+                        <p class="text-xs sm:text-[13px] text-slateDeep leading-relaxed mb-4">Minimalist direct-to-consumer storefront with instant product filtering and streamlined mobile checkout.</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/55 flex flex-wrap gap-1.5">
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">Custom Website</span>
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">Responsive UI</span>
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">SEO Ready</span>
+                    </div>
+                </article>
+
+                <article data-category="App" onclick="openCaseModalByIndex(1)" class="portfolio-item glass-panel tilt-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="w-full rounded-2xl bg-gradient-to-b from-[#CBD6DF] to-[#A1B0BD] border border-white/80 p-3 mb-4 relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-1.5 px-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-[10px] font-bold text-charcoal">App</span>
+                                <span class="w-7 h-7 rounded-full bg-white/75 flex items-center justify-center text-charcoal group-hover:bg-obsidian group-hover:text-white transition-colors">
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                            <svg viewBox="0 0 260 110" class="w-full h-24 transition-transform duration-300 group-hover:scale-[1.03]">
+                                <rect x="64" y="6" width="56" height="98" rx="12" fill="#0D131A" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <rect x="70" y="13" width="44" height="84" rx="8" fill="rgba(255,255,255,0.94)"/>
+                                <rect x="76" y="22" width="32" height="16" rx="5" fill="#3D4A56"/>
+                                <rect x="76" y="44" width="32" height="6" rx="3" fill="#94A3B8"/>
+                                <rect x="76" y="54" width="24" height="6" rx="3" fill="#CBD5E1"/>
+                                <rect x="136" y="16" width="60" height="88" rx="12" fill="rgba(255,255,255,0.88)" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <circle cx="166" cy="44" r="14" fill="#94A4B1"/>
+                                <rect x="146" y="66" width="40" height="7" rx="3.5" fill="#0D131A"/>
+                                <rect x="150" y="78" width="32" height="11" rx="5.5" fill="#3D4A56"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-charcoal mb-1.5">FlowPay Mobile Wallet</h3>
+                        <p class="text-xs sm:text-[13px] text-slateDeep leading-relaxed mb-4">Cross-platform Android and iOS finance companion featuring instant transfers and clean analytics.</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/55 flex flex-wrap gap-1.5">
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">Android &amp; iOS</span>
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">UI/UX Prototype</span>
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">API Integration</span>
+                    </div>
+                </article>
+
+                <article data-category="Graphic Design" onclick="openCaseModalByIndex(2)" class="portfolio-item glass-panel tilt-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="w-full rounded-2xl bg-gradient-to-b from-[#CBD6DF] to-[#A1B0BD] border border-white/80 p-3 mb-4 relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-1.5 px-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-[10px] font-bold text-charcoal">Graphic Design</span>
+                                <span class="w-7 h-7 rounded-full bg-white/75 flex items-center justify-center text-charcoal group-hover:bg-obsidian group-hover:text-white transition-colors">
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                            <svg viewBox="0 0 260 110" class="w-full h-24 transition-transform duration-300 group-hover:scale-[1.03]">
+                                <rect x="24" y="14" width="96" height="82" rx="12" fill="#0D131A" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <circle cx="72" cy="48" r="18" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+                                <circle cx="72" cy="48" r="6" fill="#CBD5E1"/>
+                                <rect x="46" y="74" width="52" height="7" rx="3.5" fill="rgba(255,255,255,0.75)"/>
+                                <rect x="132" y="14" width="104" height="38" rx="10" fill="rgba(255,255,255,0.9)" stroke="#FFFFFF"/>
+                                <circle cx="152" cy="33" r="9" fill="#0D131A"/><circle cx="174" cy="33" r="9" fill="#5B6A78"/><circle cx="196" cy="33" r="9" fill="#B4C1CC"/>
+                                <rect x="132" y="58" width="104" height="38" rx="10" fill="rgba(255,255,255,0.8)" stroke="#FFFFFF"/>
+                                <rect x="144" y="70" width="64" height="7" rx="3.5" fill="#0D131A"/>
+                                <rect x="144" y="81" width="44" height="6" rx="3" fill="#64748B"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-charcoal mb-1.5">Aether Brand Identity</h3>
+                        <p class="text-xs sm:text-[13px] text-slateDeep leading-relaxed mb-4">Complete visual identity system, monogram logo suite, packaging mockups, and social launch kit.</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/55 flex flex-wrap gap-1.5">
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">Logo Design</span>
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">Brand Guidelines</span>
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/70 text-slateDeep">Social Kit</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. 4-STEP PROCESS BAND ================= -->
+    <section id="process" class="py-8 lg:py-12 px-4 sm:px-6 lg:px-10 reveal-up">
+        <div class="max-w-7xl mx-auto glass-panel rounded-[2rem] p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/55">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-slateDeep">Workflow &amp; Stack</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl text-charcoal mt-0.5">
+                        From Idea to Launch in 4 Clear Steps
+                    </h2>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="px-3 py-1 rounded-full bg-white/75 border border-white text-[11px] font-semibold text-charcoal">Figma</span>
+                    <span class="px-3 py-1 rounded-full bg-white/75 border border-white text-[11px] font-semibold text-charcoal">React &amp; Next.js</span>
+                    <span class="px-3 py-1 rounded-full bg-white/75 border border-white text-[11px] font-semibold text-charcoal">Flutter &amp; Swift</span>
+                    <span class="px-3 py-1 rounded-full bg-white/75 border border-white text-[11px] font-semibold text-charcoal">Adobe Creative Suite</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
+                <div class="rounded-2xl bg-white/55 border border-white p-4 space-y-1.5 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-obsidian text-white text-[10px] font-bold">01</span>
+                        <i data-lucide="compass" class="w-4 h-4 text-slateDeep"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-sm text-charcoal pt-1">Discovery</h3>
+                    <p class="text-xs text-slateDeep leading-relaxed">Define goals, audience, and scope via a quick WhatsApp or Telegram call.</p>
+                </div>
+
+                <div class="rounded-2xl bg-white/55 border border-white p-4 space-y-1.5 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-obsidian text-white text-[10px] font-bold">02</span>
+                        <i data-lucide="layout-template" class="w-4 h-4 text-slateDeep"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-sm text-charcoal pt-1">UI/UX &amp; Architecture</h3>
+                    <p class="text-xs text-slateDeep leading-relaxed">Interactive wireframes, frosted visual direction, and scalable system design.</p>
+                </div>
+
+                <div class="rounded-2xl bg-white/55 border border-white p-4 space-y-1.5 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-obsidian text-white text-[10px] font-bold">03</span>
+                        <i data-lucide="code-2" class="w-4 h-4 text-slateDeep"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-sm text-charcoal pt-1">Build &amp; Refine</h3>
+                    <p class="text-xs text-slateDeep leading-relaxed">Clean frontend, app engineering, and brand asset crafting with live previews.</p>
+                </div>
+
+                <div class="rounded-2xl bg-white/55 border border-white p-4 space-y-1.5 hover:-translate-y-1 transition-transform">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-obsidian text-white text-[10px] font-bold">04</span>
+                        <i data-lucide="rocket" class="w-4 h-4 text-slateDeep"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-sm text-charcoal pt-1">Launch &amp; Support</h3>
+                    <p class="text-xs text-slateDeep leading-relaxed">Domain deployment, Play Store / App Store publishing, and dedicated care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. TWO-COLUMN CONTACT SECTION ================= -->
+    <section id="contact" class="py-10 lg:py-14 px-4 sm:px-6 lg:px-10 reveal-up">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+                <!-- Left Wide Card: iqadds.com Direct Desk -->
+                <div class="glass-panel rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="iq-logo-mount w-16 h-16 rounded-2xl bg-white border border-white flex items-center justify-center p-2 shadow-md shrink-0 logo-glow"></div>
+                            <div>
+                                <span class="text-xs font-semibold text-slateDeep">Adding IQ on the matter</span>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-charcoal">iqadds.com Direct Desk</h3>
+                                <p class="text-xs text-slateMuted">Fast response on Call, WhatsApp &amp; Telegram</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slateDeep leading-relaxed">
+                            Have a website, mobile app, or branding requirement? Reach out directly on phone, WhatsApp, or Telegram for a tailored quote and timeline.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-white/65 border border-white flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-slateMuted block">Direct Phone / WhatsApp / Telegram</span>
+                                <a href="tel:+918086425494" class="font-display font-extrabold text-lg sm:text-xl text-charcoal hover:underline">
+                                    +91 80864 25494
+                                </a>
+                            </div>
+                            <button onclick="copyStudioPhone()" class="btn-glass-pill px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copy Number</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-6">
+                        <a href="tel:+918086425494" class="btn-glass-pill py-3 px-4 text-xs font-semibold inline-flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>Call Now</span>
+                        </a>
+                        <a href="https://wa.me/918086425494" target="_blank" rel="noopener noreferrer" class="btn-obsidian-pill py-3 px-4 text-xs font-semibold inline-flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://t.me/+918086425494" target="_blank" rel="noopener noreferrer" class="btn-glass-pill py-3 px-4 text-xs font-semibold inline-flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Telegram</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Wide Card: Quick Project Inquiry -->
+                <div class="glass-panel rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div>
+                            <span class="text-xs font-semibold text-slateDeep">Instant Brief</span>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-charcoal">Quick Project Inquiry</h3>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-charcoal"></i>
+                    </div>
+
+                    <form id="iqadds-inquiry-form" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slateDeep mb-1">Your Name *</label>
+                                <input type="text" id="client-name" required placeholder="Alex Morgan" class="glass-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slateDeep mb-1">Service Needed *</label>
+                                <select id="client-service" class="glass-input w-full px-3.5 py-2.5 text-sm font-medium">
+                                    <option value="Website Development">Website Development</option>
+                                    <option value="App Building">App Building</option>
+                                    <option value="Graphic Design">Graphic Design</option>
+                                    <option value="Complete Brand + Web + App">Complete Brand + Web + App</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slateDeep mb-1">Estimated Budget</label>
+                            <select id="client-budget" class="glass-input w-full px-3.5 py-2.5 text-sm font-medium">
+                                <option value="Starter Package">Starter Package</option>
+                                <option value="Growth / Business Suite">Growth / Business Suite</option>
+                                <option value="Custom Enterprise Build">Custom Enterprise Build</option>
+                                <option value="Discuss on Call / WhatsApp">Discuss on Call / WhatsApp</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slateDeep mb-1">Project Summary *</label>
+                            <textarea id="client-notes" rows="2" required placeholder="Tell us about your website, mobile app, or graphic design goals..." class="glass-input w-full px-3.5 py-2.5 text-sm"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <button type="submit" class="btn-obsidian-pill px-6 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Send via WhatsApp</span>
+                            </button>
+                            <a href="https://t.me/+918086425494" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-5 py-3 text-xs sm:text-sm font-semibold inline-flex items-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Open Telegram</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 8. CLEAN 4-COLUMN MINIMAL FOOTER ================= -->
+    <footer class="pt-9 pb-10 px-4 sm:px-6 lg:px-10 border-t border-white/50 bg-white/30 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-8 text-xs">
+                <!-- Col 1: Brand Lockup -->
+                <div class="sm:col-span-2 md:col-span-1 space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="iq-logo-mount w-10 h-10 rounded-xl bg-white border border-white flex items-center justify-center p-1.5 shadow-sm"></div>
+                        <div class="leading-none">
+                            <span class="font-display font-extrabold text-base tracking-wider text-charcoal block">IQADDS</span>
+                            <span class="text-[10px] font-medium text-slateDeep">Adding IQ on the matter</span>
+                        </div>
+                    </div>
+                    <p class="text-slateDeep leading-relaxed">
+                        Creative digital studio specializing in Website Development, App Building, and Graphic Design.
+                    </p>
+                    <p class="font-semibold text-charcoal">iqadds.com</p>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="space-y-2">
+                    <h4 class="font-display font-bold text-charcoal text-xs uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-1.5 text-slateDeep">
+                        <li><a href="#services" class="hover:text-charcoal">Website Development</a></li>
+                        <li><a href="#services" class="hover:text-charcoal">Android &amp; iOS Apps</a></li>
+                        <li><a href="#services" class="hover:text-charcoal">Brand &amp; Graphic Design</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="space-y-2">
+                    <h4 class="font-display font-bold text-charcoal text-xs uppercase tracking-wider">Contact</h4>
+                    <ul class="space-y-1.5 text-slateDeep">
+                        <li><a href="tel:+918086425494" class="hover:text-charcoal font-medium">+91 80864 25494</a></li>
+                        <li><a href="https://wa.me/918086425494" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal">WhatsApp Chat</a></li>
+                        <li><a href="https://t.me/+918086425494" target="_blank" rel="noopener noreferrer" class="hover:text-charcoal">Telegram Direct</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="space-y-2.5">
+                    <h4 class="font-display font-bold text-charcoal text-xs uppercase tracking-wider">Connect</h4>
+                    <div class="flex items-center gap-2">
+                        <a href="tel:+918086425494" aria-label="Phone" class="w-8 h-8 rounded-full bg-white/75 border border-white flex items-center justify-center text-charcoal hover:bg-obsidian hover:text-white transition-colors">
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <a href="https://wa.me/918086425494" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-white/75 border border-white flex items-center justify-center text-charcoal hover:bg-obsidian hover:text-white transition-colors">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <a href="https://t.me/+918086425494" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-8 h-8 rounded-full bg-white/75 border border-white flex items-center justify-center text-charcoal hover:bg-obsidian hover:text-white transition-colors">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-5 border-t border-white/45 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slateDeep">
+                <span>&copy; 2026 IQADDS (iqadds.com) — Adding IQ on the matter. All rights reserved.</span>
+                <span>WhatsApp &amp; Telegram: +91 80864 25494</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= CASE STUDY PREVIEW MODAL ================= -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/45 backdrop-blur-sm">
+        <div class="glass-panel bg-white/90 rounded-[2rem] max-w-lg w-full p-6 sm:p-7 relative shadow-2xl">
+            <button id="close-case-modal" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/85 border border-white flex items-center justify-center text-charcoal hover:bg-obsidian hover:text-white transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <span id="modal-cat" class="inline-block px-3 py-1 rounded-full bg-obsidian text-white text-[11px] font-semibold mb-2">CATEGORY</span>
+            <h3 id="modal-title" class="font-display font-bold text-2xl text-charcoal mb-2">Project Title</h3>
+            <p id="modal-summary" class="text-sm text-slateDeep leading-relaxed mb-4">Project description.</p>
+            <div class="mb-5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slateMuted mb-2">Key Deliverables</p>
+                <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-2 border-t border-slate-200/70">
+                <button id="modal-inquire-btn" class="btn-obsidian-pill px-5 py-2.5 text-xs font-semibold">Request Similar Project</button>
+                <a href="https://wa.me/918086425494" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-5 py-2.5 text-xs font-semibold">Ask on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST FEEDBACK BANNER ================= -->
+    <div id="studio-toast" class="fixed bottom-5 right-5 z-50 hidden glass-panel bg-white/95 rounded-full px-5 py-3 text-xs font-semibold text-charcoal shadow-xl items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+        <span id="studio-toast-text">Copied to clipboard!</span>
+    </div>
+
+    <!-- ================= INTERACTIVE JAVASCRIPT ================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 0. Inject IQADDS Logo (with bold clear 'I' and 'Q') into all 4 logo slots
+            const iqLogoSVG = `
+                <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="IQADDS Logo">
+                    <defs>
+                        <linearGradient id="iqGreenMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#86E052"/>
+                            <stop offset="50%" stop-color="#45A82B"/>
+                            <stop offset="100%" stop-color="#225E14"/>
+                        </linearGradient>
+                        <linearGradient id="iqGoldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFE666"/>
+                            <stop offset="50%" stop-color="#E5B220"/>
+                            <stop offset="100%" stop-color="#A87808"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Outer Green Q Circle -->
+                    <path d="M 38 35 A 35 35 0 1 0 82 35" fill="none" stroke="url(#iqGreenMain)" stroke-width="13" stroke-linecap="round"/>
+                    <!-- Bold Gold 'I' Bar (Clearly visible in the center) -->
+                    <rect x="53" y="10" width="14" height="54" rx="7" fill="url(#iqGoldMain)"/>
+                    <!-- Bottom-Right Gold Q Tail -->
+                    <path d="M 68 70 L 96 104" stroke="url(#iqGoldMain)" stroke-width="13" stroke-linecap="round"/>
+                </svg>
+            `;
+            document.querySelectorAll('.iq-logo-mount').forEach(el => {
+                el.innerHTML = iqLogoSVG;
+            });
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // 1. Smooth Scroll-Reveal Observer
+            const revealEls = document.querySelectorAll('.reveal-up');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                revealEls.forEach(el => observer.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+            }
+
+            // 2. Mobile Navigation Drawer Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+
+            if (mobileMenuBtn && mobileMenuDrawer) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenuDrawer.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenuDrawer.classList.add('hidden'));
+                });
+            }
+
+            // 3. Center Hero Arch Showcase Switcher
+            const heroSlides = [
+                {
+                    tag: "01 / WEB STUDIO",
+                    title: "Website Development",
+                    sub: "Fast, responsive & conversion-focused",
+                    svg: `<svg viewBox="0 0 220 160" class="w-48 h-36 drop-shadow-md">
+                            <rect x="20" y="24" width="180" height="114" rx="16" fill="rgba(255,255,255,0.88)" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="38" cy="40" r="4" fill="#0D131A"/>
+                            <circle cx="51" cy="40" r="4" fill="#64748B"/>
+                            <circle cx="64" cy="40" r="4" fill="#94A3B8"/>
+                            <rect x="34" y="56" width="84" height="64" rx="10" fill="#D4DEE5"/>
+                            <rect x="128" y="56" width="58" height="28" rx="8" fill="#0D131A"/>
+                            <rect x="128" y="92" width="58" height="28" rx="8" fill="rgba(255,255,255,0.95)"/>
+                          </svg>`
+                },
+                {
+                    tag: "02 / APP BUILDING",
+                    title: "Android & iOS Apps",
+                    sub: "Smooth native & cross-platform mobile UX",
+                    svg: `<svg viewBox="0 0 220 160" class="w-48 h-36 drop-shadow-md">
+                            <rect x="68" y="14" width="84" height="132" rx="18" fill="#0D131A" stroke="#FFFFFF" stroke-width="2"/>
+                            <rect x="76" y="24" width="68" height="112" rx="12" fill="rgba(255,255,255,0.92)"/>
+                            <rect x="84" y="36" width="52" height="26" rx="7" fill="#B4C1CC"/>
+                            <rect x="84" y="70" width="52" height="10" rx="5" fill="#0D131A"/>
+                            <rect x="84" y="86" width="38" height="8" rx="4" fill="#64748B"/>
+                            <rect x="84" y="106" width="52" height="20" rx="10" fill="#0D131A"/>
+                          </svg>`
+                },
+                {
+                    tag: "03 / BRAND & GRAPHICS",
+                    title: "Graphic Design",
+                    sub: "Logos, brand systems & social campaigns",
+                    svg: `<svg viewBox="0 0 220 160" class="w-48 h-36 drop-shadow-md">
+                            <circle cx="110" cy="80" r="52" fill="rgba(255,255,255,0.85)" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="110" cy="80" r="32" fill="#0D131A"/>
+                            <polygon points="110,58 128,94 92,94" fill="#E8EEF2"/>
+                            <circle cx="154" cy="44" r="14" fill="rgba(255,255,255,0.95)" stroke="#0D131A" stroke-width="2"/>
+                          </svg>`
+                }
+            ];
+
+            let currentHeroIdx = 0;
+            const heroDots = document.querySelectorAll('.hero-dot');
+
+            function updateHeroSlide(index) {
+                currentHeroIdx = (index + heroSlides.length) % heroSlides.length;
+                const slide = heroSlides[currentHeroIdx];
+                const tagEl = document.getElementById('hero-slide-tag');
+                const titleEl = document.getElementById('hero-slide-title');
+                const subEl = document.getElementById('hero-slide-sub');
+                const visualEl = document.getElementById('hero-slide-visual');
+
+                if (tagEl) tagEl.textContent = slide.tag;
+                if (titleEl) titleEl.textContent = slide.title;
+                if (subEl) subEl.textContent = slide.sub;
+                if (visualEl) {
+                    visualEl.classList.remove('slide-animate');
+                    void visualEl.offsetWidth;
+                    visualEl.innerHTML = slide.svg;
+                    visualEl.classList.add('slide-animate');
+                }
+
+                heroDots.forEach((dot, idx) => {
+                    if (idx === currentHeroIdx) {
+                        dot.classList.remove('w-1.5', 'bg-charcoal/35');
+                        dot.classList.add('w-4', 'bg-obsidian');
+                    } else {
+                        dot.classList.remove('w-4', 'bg-obsidian');
+                        dot.classList.add('w-1.5', 'bg-charcoal/35');
+                    }
+                });
+            }
+
+            let heroAutoTimer = setInterval(() => updateHeroSlide(currentHeroIdx + 1), 4000);
+
+            const prevBtn = document.getElementById('hero-prev-btn');
+            const nextBtn = document.getElementById('hero-next-btn');
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    clearInterval(heroAutoTimer);
+                    updateHeroSlide(currentHeroIdx - 1);
+                    heroAutoTimer = setInterval(() => updateHeroSlide(currentHeroIdx + 1), 4000);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    clearInterval(heroAutoTimer);
+                    updateHeroSlide(currentHeroIdx + 1);
+                    heroAutoTimer = setInterval(() => updateHeroSlide(currentHeroIdx + 1), 4000);
+                });
+            }
+
+            // 4. Portfolio Filter Tabs
+            const filterButtons = document.querySelectorAll('.pf-filter-btn');
+            const portfolioCards = document.querySelectorAll('.portfolio-item');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cat = btn.dataset.cat;
+                    filterButtons.forEach(b => {
+                        b.classList.remove('btn-obsidian-pill');
+                        b.classList.add('btn-glass-pill');
+                    });
+                    btn.classList.remove('btn-glass-pill');
+                    btn.classList.add('btn-obsidian-pill');
+
+                    portfolioCards.forEach(card => {
+                        if (cat === 'All' || card.dataset.category === cat) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 5. Desktop-Only Subtle 3D Tilt Interaction
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                document.querySelectorAll('.tilt-card').forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = (e.clientX - rect.left) / rect.width - 0.5;
+                        const y = (e.clientY - rect.top) / rect.height - 0.5;
+                        card.style.transform = `perspective(1000px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-3px)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = '';
+                    });
+                });
+            }
+
+            // 6. Inquiry Form -> Opens WhatsApp Directly (+91 80864 25494)
+            const inquiryForm = document.getElementById('iqadds-inquiry-form');
+            if (inquiryForm) {
+                inquiryForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('client-name').value.trim();
+                    const service = document.getElementById('client-service').value;
+                    const budget = document.getElementById('client-budget').value;
+                    const notes = document.getElementById('client-notes').value.trim();
+
+                    const message = `Hello IQADDS (iqadds.com),%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Service:* ${encodeURIComponent(service)}%0A*Budget:* ${encodeURIComponent(budget)}%0A*Project Details:* ${encodeURIComponent(notes)}`;
+                    window.open(`https://wa.me/918086425494?text=${message}`, '_blank', 'noopener,noreferrer');
+                    showStudioToast('Opening WhatsApp chat with +91 80864 25494...');
+                });
+            }
+
+            // 7. Case Study Modal Close Handler
+            const closeModalBtn = document.getElementById('close-case-modal');
+            const caseModal = document.getElementById('case-modal');
+            if (closeModalBtn && caseModal) {
+                closeModalBtn.addEventListener('click', () => {
+                    caseModal.classList.add('hidden');
+                    caseModal.classList.remove('flex');
+                });
+                caseModal.addEventListener('click', (e) => {
+                    if (e.target === caseModal) {
+                        caseModal.classList.add('hidden');
+                        caseModal.classList.remove('flex');
+                    }
+                });
+            }
+        });
+
+        // Global Helper Functions
+        const portfolioModalData = [
+            {
+                title: "Veloce Commerce Web",
+                category: "Web",
+                serviceSelectValue: "Website Development",
+                summary: "Minimalist direct-to-consumer storefront with instant product filtering, smooth animations, and streamlined mobile checkout.",
+                deliverables: ["Custom Website", "Responsive UI", "E-Commerce Checkout", "SEO Setup"]
+            },
+            {
+                title: "FlowPay Mobile Wallet",
+                category: "App",
+                serviceSelectValue: "App Building",
+                summary: "Cross-platform Android and iOS finance companion featuring instant transfers, biometric security, and clean analytics.",
+                deliverables: ["Android & iOS App", "UI/UX Prototype", "API Integration", "Store Deployment"]
+            },
+            {
+                title: "Aether Brand Identity",
+                category: "Graphic Design",
+                serviceSelectValue: "Graphic Design",
+                summary: "Complete visual identity system, monogram logo suite, packaging mockups, and social campaign launch kit.",
+                deliverables: ["Logo Design", "Brand Guidelines", "Packaging", "Social Media Kit"]
+            }
+        ];
+
+        function openCaseModalByIndex(idx) {
+            const item = portfolioModalData[idx];
+            if (!item) return;
+            const modal = document.getElementById('case-modal');
+            document.getElementById('modal-cat').textContent = item.category;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-summary').textContent = item.summary;
+            document.getElementById('modal-tags').innerHTML = item.deliverables.map(t =>
+                `<span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-charcoal">${t}</span>`
+            ).join('');
+
+            document.getElementById('modal-inquire-btn').onclick = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                selectServiceForBrief(item.serviceSelectValue);
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function selectServiceForBrief(serviceName) {
+            const selectEl = document.getElementById('client-service');
+            if (selectEl) {
+                selectEl.value = serviceName;
+            }
+            const contactEl = document.getElementById('contact');
+            if (contactEl) {
+                contactEl.scrollIntoView({ behavior: 'smooth' });
+            }
+            showStudioToast(`Selected: ${serviceName}`);
+        }
+
+        function showStudioToast(msg) {
+            const toast = document.getElementById('studio-toast');
+            const textEl = document.getElementById('studio-toast-text');
+            if (!toast || !textEl) return;
+            textEl.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function copyStudioPhone() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '+91 80864 25494';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showStudioToast('Copied +91 80864 25494');
+        }
+    </script>
+</body>
+</html>
